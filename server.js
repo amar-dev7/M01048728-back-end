@@ -32,6 +32,15 @@ app.get("/lessons", async function(request, response) {
     response.send(results);
 });
 
+// POST /orders: saving new order to "orders" collection
+//what an order contains?: name, phone no., lesson ID, spaces
+app.post("/orders", async function(request, response){
+    var body = request.body;
+    let collection = await db.collection("orders");
+    let result = await collection.insertOne(body);
+    response.send(result);
+});
+
 //Part 4: any request not handled above gets a 404
 app.use(function(request, response) {
     response.status(404).send("Page not found.");
