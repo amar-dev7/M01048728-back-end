@@ -1,6 +1,7 @@
 //Part 1: load Express and CORS and create the app
 var express = require("express");
 var cors = require("cors");
+var path = require("path");
 var app = express();
 
 // connecting  to mongoDB atlas using details in config.env
@@ -22,6 +23,15 @@ app.use(express.json());
 app.use(function(request, response, next) {
     console.log("Incoming " + request.method + " request to " + request.url);
     next();
+});
+
+// this sends lesson images from the "images" folder
+var publicPath = path.resolve(__dirname, "images");
+app.use("/images", express.static(publicPath));
+
+//in case the image file does not exist then it sends an error message
+app.use("/images", function(request, response) {
+    response.status(404).send("Image not found!");
 });
 
 
