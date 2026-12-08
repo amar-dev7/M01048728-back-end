@@ -51,6 +51,19 @@ app.post("/orders", async function(request, response){
     response.send(result);
 });
 
+// PUT /lessons/:_id: update any attributes of one lesson (e.g. its spaces after an order)
+app.put("/lessons/:_id", async function(request, response) {
+    var body = request.body;
+    let collection = await db.collection("lessons");
+    let tempid = request.params._id;
+    const query = { _id: new ObjectId(tempid) };
+    const updates = {$set: request.body};
+    
+    let result = await collection.updateOne(query, updates);
+    response.send(result);
+    console.log(result);
+});
+
 //Part 4: any request not handled above gets a 404
 app.use(function(request, response) {
     response.status(404).send("Page not found.");
